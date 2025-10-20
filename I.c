@@ -1,36 +1,31 @@
 #include <stdio.h>
-#include <math.h>
-
-int round_to_nearest_int(double value) {
-    return (int)round(value);
-}
 
 int main() {
-    int a, b, c;
-    double d_double;
-    int d_int;
-    int nota_final;
+    int a, b, c, d, final;
+    double dcalc;
 
-   
-    if (scanf("%d\n%d\n%d", &a, &b, &c) != 3) {
-        printf("NO\n");
-        return 1;
-    }
+    if (scanf("%d", &a) != 1) { printf("NO\n"); return 0; }
+    if (scanf("%d", &b) != 1) { printf("NO\n"); return 0; }
+    if (scanf("%d", &c) != 1) { printf("NO\n"); return 0; }
 
     if (a < 0 || a > 20 || b < 0 || b > 20 || c < 0 || c > 20) {
         printf("NO\n");
-        return 1;
+        return 0;
     }
-    d_double = (a * 0.4) + (b * 0.6);
-    d_int = round_to_nearest_int(d_double);
- 
-    if (d_int >= 10) {
 
-        nota_final = (d_int > c) ? d_int : c;
-    } else {
-    
-        nota_final = c;
+    dcalc = a * 0.4 + b * 0.6;
+    d = (int)(dcalc + 0.5);
+
+    if (d >= 10)
+        final = (d > c) ? d : c;
+    else
+        final = c;
+
+    if (final < 0 || final > 20) {
+        printf("NO\n");
+        return 0;
     }
-    printf("%d\n", nota_final);
+
+    printf("%d\n", final);
     return 0;
 }
