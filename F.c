@@ -1,23 +1,42 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include <math.h>
 
-int main() {
-    double mensalidade_bruta;
-    int anos_fidelidade, anos_sem_incidente, idade_cliente;
+int main(void)
+{
+    double mensalidade = 0, resultado = 0, bonicliente = 0, boniinicidente = 0, penidade = 0;
+    int anoscliente = 0, anosincidente = 0, idade = 0, qntanoscliente = 0, qntanosacidente = 0;
 
-    scanf("%lf %d %d %d", &mensalidade_bruta, &anos_fidelidade, &anos_sem_incidente, &idade_cliente);
+    if (scanf("%lf %d %d %d", &mensalidade, &anoscliente, &anosincidente, &idade) != 4) {
+        printf("NO\n");
+        return 0;
+    }
 
-    double desconto_fidelidade = (anos_fidelidade / 5) * 0.01;
-    double desconto_sem_incidente = (anos_sem_incidente / 5) * 0.01;
+    if (mensalidade <= 0 || anoscliente < 0 || anosincidente < 0 || idade <= 0) {
+        printf("NO\n");
+        return 0;
+    }
 
-    int decadas = (int)ceil((double)idade_cliente / 10.0);
-    double penalidade = decadas * 0.05;
+    if (anosincidente > anoscliente) {
+        printf("NO\n");
+        return 0;
+    }
 
-    double valor_final = mensalidade_bruta * (1.0 - desconto_fidelidade - desconto_sem_incidente + penalidade);
+    qntanoscliente = anoscliente / 5;
+    bonicliente = (qntanoscliente * 0.01) * mensalidade;
 
-    valor_final = round(valor_final * 100.0) / 100.0;
+    qntanosacidente = anosincidente / 5;
+    boniinicidente = (qntanosacidente * 0.01) * mensalidade;
 
-    printf("%.2f\n", valor_final);
+    int residade = (idade + 10) / 10;
+    penidade = mensalidade * (residade * 0.05);
+
+    double sumposi = bonicliente + boniinicidente;
+    resultado = mensalidade - sumposi + penidade;
+
+    resultado = round(resultado * 100) / 100.0;
+
+    printf("%.2lf\n", resultado);
 
     return 0;
 }
